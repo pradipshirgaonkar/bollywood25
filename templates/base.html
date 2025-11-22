@@ -1,0 +1,30 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bollywood25.com - Acting & Modeling Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body { background-color: black; color: white; }
+        .neon-yellow { color: #FFD700; }
+        /* Add neon glow, etc. */
+    </style>
+</head>
+<body>
+    <nav class="bg-black p-4">
+        <div class="container mx-auto flex justify-between">
+            <a href="/" class="text-3xl font-bold neon-yellow">Bollywood25</a>
+            {% if user.is_authenticated %}
+                <a href="{% if user.user_type == 'artist' %}/artists/dashboard/{% else %}/casting/jobs/{% endif %}" class="text-xl">Dashboard</a>
+                <a href="{% url 'account_logout' %}" class="text-xl">Logout</a>
+            {% else %}
+                <a href="/accounts/login/" class="text-xl">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
